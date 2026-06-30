@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Stackly Smart Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="navbar scrolled">
+    <div class="container">
+      <a href="../index.html" class="logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html"><button class="btn-nav">Sign Up</button></a></li>
+      </ul>
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- ─── Section 1: Page Hero ─── -->
+  <section class="page-hero">
+    <div class="container reveal">
+      <span class="section-tag"><i class="fas fa-box-open"></i> Our Products</span>
+      <h1>Explore the <span style="background:linear-gradient(135deg,#0066ff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Smart Ecosystem</span></h1>
+      <p>Discover our full range of smart home devices designed to work together perfectly.</p>
+    </div>
+  </section>
+
+  <!-- ─── Section 2: Product Grid ─── -->
+  <section>
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-tag"><i class="fas fa-microchip"></i> Featured Devices</span>
+        <h2 class="section-title">Our Most Popular Products</h2>
+        <p class="section-desc">Top-rated smart devices chosen by thousands of happy customers.</p>
+      </div>
+      
+      <div class="products-grid">
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/light.webp" alt="Smart light bulb product"></div>
+          <div class="product-info">
+            <h3>Smart Light Bulb Pro</h3>
+            <p>16 million colors, dimmable, voice-controlled, and energy-efficient LED. Works with all major platforms.</p>
+            <div class="product-price">$39.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/download (1).webp" alt="Smart thermostat product"></div>
+          <div class="product-info">
+            <h3>Smart Thermostat</h3>
+            <p>AI-powered climate control that learns your preferences and optimizes energy usage automatically.</p>
+            <div class="product-price">$149.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/lock.webp" alt="Smart lock product"></div>
+          <div class="product-info">
+            <h3>Smart Lock + Keypad</h3>
+            <p>Fingerprint, PIN, and app access. Tamper-proof with instant breach alerts and auto-lock.</p>
+            <div class="product-price">$199.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/download (6).webp" alt="Security camera product"></div>
+          <div class="product-info">
+            <h3>Security Camera 4K</h3>
+            <p>AI-powered 4K resolution with night vision, motion detection, and two-way audio communication.</p>
+            <div class="product-price">$249.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/download (3).webp" alt="Smart home cleaning device showcase"></div>
+          <div class="product-info">
+            <h3>Robot Vacuum X1</h3>
+            <p>Smart mapping, self-emptying, scheduled cleaning with AI obstacle avoidance and app control.</p>
+            <div class="product-price">$599.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-img product-photo"><img src="../images/download (5).webp" alt="Smart air quality lifestyle image"></div>
+          <div class="product-info">
+            <h3>Air Purifier Pro</h3>
+            <p>HEPA H13 filtration, real-time air quality monitor, auto mode, and covers up to 500 sq ft.</p>
+            <div class="product-price">$299.99</div>
+            <button class="btn-product">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Section 3: Comparison ─── -->
+  <section style="background:var(--dark2)">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-tag"><i class="fas fa-table"></i> Compare</span>
+        <h2 class="section-title">Find the Perfect Plan</h2>
+        <p class="section-desc">See what each subscription tier includes and choose what fits your needs.</p>
+      </div>
+      <div class="reveal" style="overflow-x:auto">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Starter</th>
+              <th>Pro</th>
+              <th>Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Max Devices</td><td>10</td><td>50</td><td>Unlimited</td></tr>
+            <tr><td>Voice Control</td><td><i class="fas fa-times" style="color:#ff6b6b"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td></tr>
+            <tr><td>Automation Rules</td><td>5</td><td>50</td><td>Unlimited</td></tr>
+            <tr><td>User Accounts</td><td>1</td><td>5</td><td>Unlimited</td></tr>
+            <tr><td>Energy Analytics</td><td><i class="fas fa-times" style="color:#ff6b6b"></i></td><td><i class="fas fa-check"></i></td><td><i class="fas fa-check"></i></td></tr>
+            <tr><td>Priority Support</td><td><i class="fas fa-times" style="color:#ff6b6b"></i></td><td><i class="fas fa-check"></i> 24/7</td><td><i class="fas fa-check"></i> Dedicated</td></tr>
+            <tr><td>Monthly Price</td><td>$29</td><td>$59</td><td>$99</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Section 4: CTA ─── -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-content reveal">
+        <h2>Not Sure Which Plan is Right?</h2>
+        <p>Take our 2-minute quiz and get a personalized recommendation based on your home and needs.</p>
+        <div class="cta-btns">
+          <button class="btn-primary"><i class="fas fa-clipboard-list"></i> Take the Quiz</button>
+          <button class="btn-secondary"><i class="fas fa-headset"></i> Talk to Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+          <p>Making homes smarter, safer, and more connected with premium automation for modern families.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="contact.html">Help Center</a></li>
+            <li><a href="contact.html">Live Support</a></li>
+            <li><a href="contact.html">Remote Support</a></li>
+            <li><a href="contact.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-envelope"></i> hello@stacklyhome.com</a></li>
+            <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Smart Living Avenue, California</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Smart Home. All rights reserved.</p>
+        <p>Designed for connected living.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

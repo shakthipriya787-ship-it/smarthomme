@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - SmartHome</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body">
+
+  <header class="dashboard-mobile-header">
+    <a href="../index.html" class="dashboard-mobile-logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+    <button type="button" class="dashboard-mobile-toggle" id="dashHamburger" aria-label="Toggle dashboard menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="dashboard-nav" id="dashNav">
+    <a href="../index.html" class="logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+    <div class="dashboard-mobile-profile">
+      <div class="dashboard-mobile-avatar" id="mobileAvatar">P</div>
+      <div class="dashboard-mobile-userinfo">
+        <strong id="mobileDisplayName">Priya</strong>
+        <span>Admin</span>
+      </div>
+    </div>
+    <div class="dashboard-nav-menu">
+      <a href="#admin-overview" class="dashboard-nav-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="#admin-users" class="dashboard-nav-item"><i class="fas fa-users"></i> Users</a>
+      <a href="#admin-devices" class="dashboard-nav-item"><i class="fas fa-microchip"></i> Devices</a>
+      <a href="#admin-analytics" class="dashboard-nav-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+      <a href="#admin-system" class="dashboard-nav-item"><i class="fas fa-server"></i> System</a>
+      <a href="#admin-settings" class="dashboard-nav-item"><i class="fas fa-cog"></i> Settings</a>
+      <a href="login.html" class="dashboard-nav-item logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+  <div class="dashboard-backdrop" id="dashboardBackdrop" onclick="toggleDashNav()"></div>
+
+  <div class="dashboard-main">
+    <div class="dashboard-mobile-brand"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"><span>Admin Dashboard</span></div>
+    <div class="dashboard-topbar">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p style="font-size:0.92rem;color:var(--text-muted)">Welcome, <span id="displayName">Admin</span>. Use the sidebar to switch between admin sections.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="admin-overview" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-4" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">2,847</div>
+              <div class="stat-label">Total Users</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon cyan"><i class="fas fa-microchip"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">14,231</div>
+              <div class="stat-label">Total Devices</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon green"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">$48,290</div>
+              <div class="stat-label">Monthly Revenue</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon purple"><i class="fas fa-heartbeat"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">99.9%</div>
+              <div class="stat-label">System Uptime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-shield-halved" style="color:var(--accent);margin-right:8px"></i> System Security Watch</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-shield-alt"></i></div>
+              <div class="activity-text">
+                <p>Firewall active: Blocked 284 intrusion attempts today</p>
+                <span>Last checked: 1 min ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-key"></i></div>
+              <div class="activity-text">
+                <p>SSL Certificates: Verified and auto-renewed successfully</p>
+                <span>Expires in 88 days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-screwdriver-wrench" style="color:var(--secondary);margin-right:8px"></i> Core Server Tasks</h3>
+          </div>
+          <div class="quick-actions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <button class="quick-action-btn" style="padding: 12px; font-size: 0.85rem; width: auto;"><i class="fas fa-download"></i> Backup DB</button>
+            <button class="quick-action-btn" style="padding: 12px; font-size: 0.85rem; width: auto;"><i class="fas fa-rotate"></i> Reboot Nodes</button>
+            <button class="quick-action-btn" style="padding: 12px; font-size: 0.85rem; width: auto;"><i class="fas fa-trash-can"></i> Clear Caches</button>
+            <button class="quick-action-btn" style="padding: 12px; font-size: 0.85rem; width: auto;"><i class="fas fa-paper-plane"></i> Alert Broadcast</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="admin-users" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-user-plus" style="color:var(--secondary);margin-right:8px"></i> Recent Users</h3>
+            <a href="#" style="font-size:0.8rem;color:var(--secondary)">View All</a>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="user-cell"><div class="avatar" style="background:var(--gradient2)">SM</div> Sarah Mitchell</div></td>
+                  <td style="color:var(--text-muted)">sarah@email.com</td>
+                  <td><span class="role-badge-tbl user">User</span></td>
+                  <td><span class="status-badge active">Active</span></td>
+                  <td style="color:var(--text-muted)">2 min ago</td>
+                </tr>
+                <tr>
+                  <td><div class="user-cell"><div class="avatar" style="background:var(--accent)">JR</div> James Rodriguez</div></td>
+                  <td style="color:var(--text-muted)">james@email.com</td>
+                  <td><span class="role-badge-tbl admin">Admin</span></td>
+                  <td><span class="status-badge active">Active</span></td>
+                  <td style="color:var(--text-muted)">15 min ago</td>
+                </tr>
+                <tr>
+                  <td><div class="user-cell"><div class="avatar" style="background:#ff6b6b">EK</div> Emily Kim</div></td>
+                  <td style="color:var(--text-muted)">emily@email.com</td>
+                  <td><span class="role-badge-tbl user">User</span></td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                  <td style="color:var(--text-muted)">1 hour ago</td>
+                </tr>
+                <tr>
+                  <td><div class="user-cell"><div class="avatar" style="background:#6bcb77">MP</div> Marcus Patel</div></td>
+                  <td style="color:var(--text-muted)">marcus@email.com</td>
+                  <td><span class="role-badge-tbl user">User</span></td>
+                  <td><span class="status-badge active">Active</span></td>
+                  <td style="color:var(--text-muted)">3 hours ago</td>
+                </tr>
+                <tr>
+                  <td><div class="user-cell"><div class="avatar" style="background:#ffd93d">SW</div> Sophia Walker</div></td>
+                  <td style="color:var(--text-muted)">sophia@email.com</td>
+                  <td><span class="role-badge-tbl user">User</span></td>
+                  <td><span class="status-badge suspended">Suspended</span></td>
+                  <td style="color:var(--text-muted)">1 day ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-heartbeat" style="color:var(--secondary);margin-right:8px"></i> System Health</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">CPU Usage</span>
+              <div class="health-bar"><div class="fill green" style="width:32%"></div></div>
+              <span class="health-pct">32%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Memory</span>
+              <div class="health-bar"><div class="fill blue" style="width:58%"></div></div>
+              <span class="health-pct">58%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Storage</span>
+              <div class="health-bar"><div class="fill orange" style="width:74%"></div></div>
+              <span class="health-pct">74%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Network</span>
+              <div class="health-bar"><div class="fill green" style="width:18%"></div></div>
+              <span class="health-pct">18%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Database</span>
+              <div class="health-bar"><div class="fill purple" style="width:41%"></div></div>
+              <span class="health-pct">41%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-chart-pie" style="color:var(--secondary);margin-right:8px"></i> User Distribution</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">Standard Users</span>
+              <div class="health-bar"><div class="fill blue" style="width:85%"></div></div>
+              <span class="health-pct">2,420</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Premium Subscribers</span>
+              <div class="health-bar"><div class="fill green" style="width:14%"></div></div>
+              <span class="health-pct">398</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">System Admins</span>
+              <div class="health-bar"><div class="fill purple" style="width:3%"></div></div>
+              <span class="health-pct">29</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-envelope-open-text" style="color:var(--accent);margin-right:8px"></i> Invite New Administrator</h3>
+          </div>
+          <form style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:12px">
+              <input type="text" placeholder="First Name" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem">
+              <input type="text" placeholder="Last Name" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem">
+            </div>
+            <input type="email" placeholder="email@smarthome.com" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem">
+            <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Send Invitation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="admin-devices" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-microchip" style="color:var(--secondary);margin-right:8px"></i> Device Overview</h3>
+          </div>
+          <div class="dash-device-grid">
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-lightbulb"></i></div>
+              <div class="device-info"><h4>Smart Bulbs</h4><p>4,832 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-lock"></i></div>
+              <div class="device-info"><h4>Smart Locks</h4><p>2,104 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-video"></i></div>
+              <div class="device-info"><h4>Cameras</h4><p>3,567 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-thermometer-half"></i></div>
+              <div class="device-info"><h4>Thermostats</h4><p>1,891 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-robot"></i></div>
+              <div class="device-info"><h4>Vacuums</h4><p>987 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon offline"><i class="fas fa-wind"></i></div>
+              <div class="device-info"><h4>Purifiers</h4><p>850 connected</p></div>
+              <div class="device-status online"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-history" style="color:var(--secondary);margin-right:8px"></i> System Logs</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-user-plus"></i></div>
+              <div class="activity-text">
+                <p>New user registered: Sarah Mitchell</p>
+                <span>2 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-server"></i></div>
+              <div class="activity-text">
+                <p>Server auto-scaled to 8 instances</p>
+                <span>10 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon warn"><i class="fas fa-exclamation-triangle"></i></div>
+              <div class="activity-text">
+                <p>High memory usage on node-03 (82%)</p>
+                <span>25 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-database"></i></div>
+              <div class="activity-text">
+                <p>Daily backup completed successfully</p>
+                <span>1 hour ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon off"><i class="fas fa-user-times"></i></div>
+              <div class="activity-text">
+                <p>User account suspended: Sophia Walker</p>
+                <span>2 hours ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-cloud-upload-alt"></i></div>
+              <div class="activity-text">
+                <p>Firmware v2.4.1 deployed to 1,230 devices</p>
+                <span>3 hours ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-battery-three-quarters" style="color:var(--secondary);margin-right:8px"></i> Low Battery Alerts</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon warn"><i class="fas fa-lock"></i></div>
+              <div class="activity-text">
+                <p>Front Door Lock (Lock-A4) battery is at 12%</p>
+                <span>Replace batteries soon</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon off"><i class="fas fa-temperature-half"></i></div>
+              <div class="activity-text">
+                <p>Hallway Thermostat (TStat-22) is reporting offline</p>
+                <span>Check wireless bridge connection</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-plus-circle" style="color:var(--accent);margin-right:8px"></i> Register New Device Profile</h3>
+          </div>
+          <form style="display:flex;flex-direction:column;gap:12px">
+            <input type="text" placeholder="Device Name (e.g. Living Room Spotlight)" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+            <div style="display:flex;gap:12px">
+              <select style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+                <option>Smart Bulb</option>
+                <option>Smart Lock</option>
+                <option>Security Camera</option>
+                <option>Thermostat</option>
+              </select>
+              <input type="text" placeholder="Serial No." style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+            </div>
+            <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Register Device</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="dashboard-section" id="admin-analytics" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-chart-bar" style="color:var(--secondary);margin-right:8px"></i> Usage Analytics</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">2,847 active users · 14,231 devices registered · 99.9% platform uptime this month.</p>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-dollar-sign" style="color:var(--secondary);margin-right:8px"></i> Revenue Analytics</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">Monthly recurring revenue: $48,290 · Net revenue growth: 12% compared to last month.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-server" style="color:var(--secondary);margin-right:8px"></i> API Server Load</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">API Gateway Node-1</span>
+              <div class="health-bar"><div class="fill green" style="width:48%"></div></div>
+              <span class="health-pct">48%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">API Gateway Node-2</span>
+              <div class="health-bar"><div class="fill green" style="width:39%"></div></div>
+              <span class="health-pct">39%</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Websockets Broker</span>
+              <div class="health-bar"><div class="fill orange" style="width:72%"></div></div>
+              <span class="health-pct">72%</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-leaf" style="color:var(--accent);margin-right:8px"></i> Green Energy Metrics</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-bolt"></i></div>
+              <div class="activity-text">
+                <p>Platform saved 12.8 MWh of power this month</p>
+                <span>Estimated cost savings of $1,920</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-tree"></i></div>
+              <div class="activity-text">
+                <p>Offset equivalent of planting 84 trees in carbon</p>
+                <span>Keep optimizing home automation schedules</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="admin-system" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-server" style="color:var(--secondary);margin-right:8px"></i> Server Status</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">All API microservices online · Database cluster healthy · Backups completed successfully.</p>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-shield-alt" style="color:var(--secondary);margin-right:8px"></i> Security Panel</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">No critical security incidents reported · 24/7 endpoint monitoring active.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-database" style="color:var(--secondary);margin-right:8px"></i> Database Capacity</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">Main Storage (SSD)</span>
+              <div class="health-bar"><div class="fill orange" style="width:68%"></div></div>
+              <span class="health-pct">68% / 500GB</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Logs Backup Disk</span>
+              <div class="health-bar"><div class="fill green" style="width:24%"></div></div>
+              <span class="health-pct">24% / 2TB</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Cache Memory (Redis)</span>
+              <div class="health-bar"><div class="fill green" style="width:41%"></div></div>
+              <span class="health-pct">4.1GB / 10GB</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-network-wired" style="color:var(--accent);margin-right:8px"></i> API Performance Logs</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-code-commit"></i></div>
+              <div class="activity-text">
+                <p>GET /api/v1/devices: average latency is 14ms</p>
+                <span>Normal operations</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-arrows-spin"></i></div>
+              <div class="activity-text">
+                <p>POST /api/v1/scenes/trigger: average latency is 29ms</p>
+                <span>Under normal load conditions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid cols-2 dashboard-section" id="admin-settings">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-user-gear" style="color:var(--secondary);margin-right:8px"></i> Profile Settings</h3>
+        </div>
+        <form style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:12px">
+            <input type="text" value="Priya" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+            <input type="text" value="Sharma" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+          </div>
+          <input type="email" value="priya@smarthome.com" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+          <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Save Changes</button>
+        </form>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-sliders" style="color:var(--accent);margin-right:8px"></i> Platform Preferences</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Maintenance Mode</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Show maintenance screen to non-admins</p>
+            </div>
+            <button class="device-toggle" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> Off</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Verbose API Logs</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Log full payloads in system database</p>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-key" style="color:var(--secondary);margin-right:8px"></i> Security & Access Keys</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <h4 style="font-size:0.85rem;margin-bottom:4px">Admin API Token</h4>
+            <div style="display:flex;gap:8px">
+              <input type="password" value="****************************************" readonly style="width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.8rem;background:#f8fafc;color:#000;">
+              <button class="quick-action-btn" style="width:auto;padding:8px 12px;font-size:0.8rem">Reveal</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Require 2FA</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Force admins to use authentication app</p>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-bell" style="color:var(--accent);margin-right:8px"></i> Webhook Notifications</h3>
+        </div>
+        <form style="display:flex;flex-direction:column;gap:12px">
+          <input type="text" placeholder="https://api.slack.com/services/hooks/..." style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <span style="font-size:0.85rem">Notify on Critical Failures</span>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+          <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Save Webhook</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function toggleDashNav() {
+      const nav = document.getElementById('dashNav');
+      const trigger = document.getElementById('dashHamburger');
+      const backdrop = document.getElementById('dashboardBackdrop');
+      if (nav) nav.classList.toggle('open');
+      if (trigger) trigger.classList.toggle('active');
+      if (backdrop) backdrop.classList.toggle('show');
+      document.body.classList.toggle('dashboard-nav-open', nav && nav.classList.contains('open'));
+    }
+    const savedName = localStorage.getItem('loginName');
+    if (savedName) {
+      const niceName = savedName.charAt(0).toUpperCase() + savedName.slice(1);
+      const displayName = document.getElementById('displayName');
+      const mobileDisplayName = document.getElementById('mobileDisplayName');
+      const mobileAvatar = document.getElementById('mobileAvatar');
+      if (displayName) displayName.textContent = niceName;
+      if (mobileDisplayName) mobileDisplayName.textContent = niceName;
+      if (mobileAvatar) mobileAvatar.textContent = niceName.charAt(0);
+    }
+  </script>
+</body>
+</html>

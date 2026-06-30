@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SmartHome</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body">
+
+  <header class="dashboard-mobile-header">
+    <a href="../index.html" class="dashboard-mobile-logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+    <button type="button" class="dashboard-mobile-toggle" id="dashHamburger" aria-label="Toggle dashboard menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="dashboard-nav" id="dashNav">
+    <a href="../index.html" class="logo"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"></a>
+    <div class="dashboard-mobile-profile">
+      <div class="dashboard-mobile-avatar" id="mobileAvatar">P</div>
+      <div class="dashboard-mobile-userinfo">
+        <strong id="mobileDisplayName">Priya</strong>
+        <span>User</span>
+      </div>
+    </div>
+    <div class="dashboard-nav-menu">
+      <a href="#dashboard-overview" class="dashboard-nav-item active"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="#user-devices" class="dashboard-nav-item"><i class="fas fa-microchip"></i> Devices</a>
+      <a href="#user-rooms" class="dashboard-nav-item"><i class="fas fa-layer-group"></i> Rooms</a>
+      <a href="#user-scenes" class="dashboard-nav-item"><i class="fas fa-film"></i> Scenes</a>
+      <a href="#user-analytics" class="dashboard-nav-item"><i class="fas fa-chart-line"></i> Analytics</a>
+      <a href="#user-settings" class="dashboard-nav-item"><i class="fas fa-cog"></i> Settings</a>
+      <a href="login.html" class="dashboard-nav-item logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+  <div class="dashboard-backdrop" id="dashboardBackdrop" onclick="toggleDashNav()"></div>
+
+  <div class="dashboard-main">
+    <div class="dashboard-mobile-brand"><img src="../images/stackly%20logo.webp" alt="Stackly" class="logo-img"><span>User Dashboard</span></div>
+    <div class="dashboard-topbar">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div>
+          <h1>User Dashboard</h1>
+          <p style="font-size:0.92rem;color:var(--text-muted)">Welcome, <span id="displayName">John</span>. Use the sidebar to switch between dashboard sections.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="dashboard-overview" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-4" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon blue"><i class="fas fa-microchip"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Connected Devices</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon green"><i class="fas fa-film"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">5</div>
+              <div class="stat-label">Active Scenes</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon purple"><i class="fas fa-bolt"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">2.4<span style="font-size:0.9rem;font-weight:400;color:var(--text-muted)"> kWh</span></div>
+              <div class="stat-label">Energy Today</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="stat-card-dash">
+            <div class="stat-icon orange"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-info">
+              <div class="stat-value">1</div>
+              <div class="stat-label">Active Alerts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-thermometer-half" style="color:var(--accent);margin-right:8px"></i> Home Climate & Air Quality</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Indoor Temperature</span>
+              <strong style="font-size:1.1rem">72°F <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(Target: 71°)</span></strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Relative Humidity</span>
+              <strong style="font-size:1.1rem">45% <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(Optimal)</span></strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Air Quality Index (AQI)</span>
+              <strong style="font-size:1.1rem;color:#6bcb77">18 <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(Excellent)</span></strong>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-clock" style="color:var(--secondary);margin-right:8px"></i> Active Automation Schedule</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item" style="border-bottom:none;padding:4px 0">
+              <div class="activity-icon info" style="width:28px;height:28px;font-size:0.75rem"><i class="fas fa-moon"></i></div>
+              <div class="activity-text">
+                <p style="font-size:0.8rem">Good Night Mode triggers at 11:00 PM</p>
+                <span style="font-size:0.7rem">Locks all doors & turns off lights</span>
+              </div>
+            </div>
+            <div class="activity-item" style="border-bottom:none;padding:4px 0">
+              <div class="activity-icon on" style="width:28px;height:28px;font-size:0.75rem"><i class="fas fa-mug-hot"></i></div>
+              <div class="activity-text">
+                <p style="font-size:0.8rem">Morning Brew Mode triggers at 7:00 AM</p>
+                <span style="font-size:0.7rem">Starts smart coffee maker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="user-scenes" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-bolt" style="color:var(--secondary);margin-right:8px"></i> Quick Actions</h3>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-action-btn"><i class="fas fa-lightbulb" style="color:#ffd93d"></i> Turn Off All Lights</button>
+            <button class="quick-action-btn"><i class="fas fa-lock" style="color:#6bcb77"></i> Arm Security System</button>
+            <button class="quick-action-btn"><i class="fas fa-moon" style="color:var(--accent)"></i> Good Night Mode</button>
+            <button class="quick-action-btn"><i class="fas fa-home" style="color:var(--secondary)"></i> Away Mode</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-clock" style="color:var(--secondary);margin-right:8px"></i> Recent Activity</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-lightbulb"></i></div>
+              <div class="activity-text">
+                <p>Living Room lights turned on</p>
+                <span>2 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-lock"></i></div>
+              <div class="activity-text">
+                <p>Front door locked via app</p>
+                <span>15 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon warn"><i class="fas fa-thermometer-half"></i></div>
+              <div class="activity-text">
+                <p>Thermostat set to 72°F</p>
+                <span>32 minutes ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon off"><i class="fas fa-tv"></i></div>
+              <div class="activity-text">
+                <p>Living Room TV turned off</p>
+                <span>1 hour ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-video"></i></div>
+              <div class="activity-text">
+                <p>Motion detected at front door</p>
+                <span>2 hours ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-calendar-days" style="color:var(--secondary);margin-right:8px"></i> Routines & Schedules</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item" style="border-bottom:none;padding:4px 0">
+              <div class="activity-icon info"><i class="fas fa-coffee"></i></div>
+              <div class="activity-text">
+                <p>Morning Coffee Starter</p>
+                <span>Mon-Fri at 7:30 AM · Active</span>
+              </div>
+            </div>
+            <div class="activity-item" style="border-bottom:none;padding:4px 0">
+              <div class="activity-icon on"><i class="fas fa-seedling"></i></div>
+              <div class="activity-text">
+                <p>Lawn Sprinkler System</p>
+                <span>Tue, Thu, Sat at 6:00 AM · Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-wand-magic-sparkles" style="color:var(--accent);margin-right:8px"></i> Custom Scene Creator</h3>
+          </div>
+          <form style="display:flex;flex-direction:column;gap:12px">
+            <input type="text" placeholder="Scene Name (e.g. Cinema Night)" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+            <div style="display:flex;gap:12px">
+              <select style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+                <option>Active Room: Living Room</option>
+                <option>Active Room: Bedroom</option>
+                <option>Active Room: Kitchen</option>
+              </select>
+              <select style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+                <option>Target Mode: Dimmed</option>
+                <option>Target Mode: Cozy</option>
+                <option>Target Mode: Alert</option>
+              </select>
+            </div>
+            <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Save Custom Scene</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="user-devices" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-microchip" style="color:var(--secondary);margin-right:8px"></i> Your Devices</h3>
+            <span style="font-size:0.8rem;color:var(--text-muted)">8 online · 4 offline</span>
+          </div>
+          <div class="dash-device-grid">
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-lightbulb"></i></div>
+              <div class="device-info"><h4>Living Room Light</h4><p>Smart Bulb · Living Room</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-lightbulb"></i></div>
+              <div class="device-info"><h4>Kitchen Light</h4><p>Smart Bulb · Kitchen</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-thermometer-half"></i></div>
+              <div class="device-info"><h4>Thermostat</h4><p>Climate Control · Hallway</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-lock"></i></div>
+              <div class="device-info"><h4>Front Door Lock</h4><p>Smart Lock · Entrance</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-video"></i></div>
+              <div class="device-info"><h4>Front Camera</h4><p>Security Cam · Entrance</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon offline"><i class="fas fa-robot"></i></div>
+              <div class="device-info"><h4>Robot Vacuum</h4><p>Vacuum · Living Room</p></div>
+              <div class="device-status offline"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon online"><i class="fas fa-wind"></i></div>
+              <div class="device-info"><h4>Air Purifier</h4><p>Purifier · Bedroom</p></div>
+              <div class="device-status online"></div>
+            </div>
+            <div class="dash-device-item">
+              <div class="device-icon offline"><i class="fas fa-tv"></i></div>
+              <div class="device-info"><h4>Living Room TV</h4><p>Smart TV · Living Room</p></div>
+              <div class="device-status offline"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-chart-pie" style="color:var(--secondary);margin-right:8px"></i> Energy Consumption</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">Air Conditioner</span>
+              <div class="health-bar"><div class="fill orange" style="width:65%"></div></div>
+              <span class="health-pct">1.2 kWh</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Water Heater</span>
+              <div class="health-bar"><div class="fill orange" style="width:20%"></div></div>
+              <span class="health-pct">0.4 kWh</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Smart Lighting</span>
+              <div class="health-bar"><div class="fill green" style="width:10%"></div></div>
+              <span class="health-pct">0.2 kWh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-hourglass-half" style="color:var(--secondary);margin-right:8px"></i> Device Timer Schedules</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-wind"></i></div>
+              <div class="activity-text">
+                <p>Air Purifier auto-off timer</p>
+                <span>Turns off in 45 minutes</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon warn"><i class="fas fa-lightbulb"></i></div>
+              <div class="activity-text">
+                <p>Porch Light auto-on schedule</p>
+                <span>Turns on daily at 7:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-circle-question" style="color:var(--accent);margin-right:8px"></i> Pair New Smart Device</h3>
+          </div>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px">Need to register a new smart home controller, light bulb, camera, or sensor?</p>
+          <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:12px;font-weight:600;width:auto;"><i class="fas fa-plus"></i> Open Pairing Wizard</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="dashboard-grid cols-3 dashboard-section" id="user-rooms">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-couch" style="color:var(--secondary);margin-right:8px"></i> Living Room</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">5 devices connected · 4 online</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-bed" style="color:var(--secondary);margin-right:8px"></i> Bedroom</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">3 devices connected · 3 online</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-utensils" style="color:var(--secondary);margin-right:8px"></i> Kitchen</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">4 devices connected · 2 online</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-bath" style="color:var(--secondary);margin-right:8px"></i> Bathroom</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">2 devices connected · 2 online</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-tree" style="color:var(--secondary);margin-right:8px"></i> Backyard & Patio</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">4 devices connected · 3 online</p>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-sliders" style="color:var(--accent);margin-right:8px"></i> Room Config</h3>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem">Configure default device states, voice commands, and notifications per room.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-section" id="user-analytics" style="margin-bottom:24px">
+      <div class="dashboard-grid cols-2" style="margin-bottom:24px">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-chart-line" style="color:var(--secondary);margin-right:8px"></i> Energy Analytics</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">Today: 2.4 kWh · This week: 16.8 kWh · Estimated savings: 18%</p>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-bell" style="color:var(--secondary);margin-right:8px"></i> Smart Alerts</h3>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.9rem">1 active alert · Front camera motion detected 2 hours ago.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid cols-2">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-droplet" style="color:var(--secondary);margin-right:8px"></i> Water Usage Analytics</h3>
+          </div>
+          <div class="health-list">
+            <div class="health-item">
+              <span class="health-label">Bathroom (Shower)</span>
+              <div class="health-bar"><div class="fill blue" style="width:70%"></div></div>
+              <span class="health-pct">42 Gal</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Kitchen (Sinks/Dishwasher)</span>
+              <div class="health-bar"><div class="fill blue" style="width:20%"></div></div>
+              <span class="health-pct">12 Gal</span>
+            </div>
+            <div class="health-item">
+              <span class="health-label">Lawn Sprinkler</span>
+              <div class="health-bar"><div class="fill blue" style="width:10%"></div></div>
+              <span class="health-pct">6 Gal</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-calculator" style="color:var(--accent);margin-right:8px"></i> Monthly Cost Projector</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon info"><i class="fas fa-dollar-sign"></i></div>
+              <div class="activity-text">
+                <p>Estimated Electricity Bill: $84.20</p>
+                <span>Projected to be 5% lower than last month</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon on"><i class="fas fa-percent"></i></div>
+              <div class="activity-text">
+                <p>Calculated automation savings: $14.80</p>
+                <span>Based on scheduled bulb auto-off routines</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid cols-2 dashboard-section" id="user-settings">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-user-gear" style="color:var(--secondary);margin-right:8px"></i> Profile Settings</h3>
+        </div>
+        <form style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:12px">
+            <input type="text" value="John" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+            <input type="text" value="Doe" style="width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+          </div>
+          <input type="email" value="john.doe@gmail.com" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.85rem;background:#fff;color:#000;">
+          <button type="button" class="quick-action-btn" style="justify-content:center;background:var(--secondary);color:#fff;border:none;padding:10px;font-weight:600;width:auto;">Save Changes</button>
+        </form>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-house-chimney-window" style="color:var(--accent);margin-right:8px"></i> Home Configuration</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Geofencing Controls</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Auto away mode when you leave home range</p>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Eco Mode Priority</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Optimize climate scheduling for low power usage</p>
+            </div>
+            <button class="device-toggle" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> Off</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-users-viewfinder" style="color:var(--secondary);margin-right:8px"></i> Home Sharing</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.88rem;margin-bottom:2px">Jane Doe <span style="font-size:0.75rem;color:var(--text-muted)">(Co-Owner)</span></h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Last active: 5 mins ago</p>
+            </div>
+            <span style="font-size:0.75rem;color:#6bcb77;font-weight:600">Active Access</span>
+          </div>
+          <div style="display:flex;gap:8px;padding-top:4px">
+            <input type="email" placeholder="family@gmail.com" style="width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:0.8rem;background:#fff;color:#000;">
+            <button class="quick-action-btn" style="width:auto;padding:8px 12px;font-size:0.8rem;background:var(--secondary);color:#fff;border:none;">Invite</button>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <h3><i class="fas fa-shield-halved" style="color:var(--accent);margin-right:8px"></i> Security & Alert Profiles</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Push Notifications</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Alert on lock status & motion activity</p>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="flex:1">
+              <h4 style="font-size:0.9rem;margin-bottom:2px">Panic Siren Mode</h4>
+              <p style="font-size:0.75rem;color:var(--text-muted)">Enable audible siren when intruder alert triggers</p>
+            </div>
+            <button class="device-toggle active" style="padding:6px 12px;font-size:0.8rem;width:auto;"><i class="fas fa-power-off"></i> On</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function toggleDashNav() {
+      const nav = document.getElementById('dashNav');
+      const trigger = document.getElementById('dashHamburger');
+      const backdrop = document.getElementById('dashboardBackdrop');
+      if (nav) nav.classList.toggle('open');
+      if (trigger) trigger.classList.toggle('active');
+      if (backdrop) backdrop.classList.toggle('show');
+      document.body.classList.toggle('dashboard-nav-open', nav && nav.classList.contains('open'));
+    }
+    const savedName = localStorage.getItem('loginName');
+    if (savedName) {
+      const niceName = savedName.charAt(0).toUpperCase() + savedName.slice(1);
+      const displayName = document.getElementById('displayName');
+      const mobileDisplayName = document.getElementById('mobileDisplayName');
+      const mobileAvatar = document.getElementById('mobileAvatar');
+      if (displayName) displayName.textContent = niceName;
+      if (mobileDisplayName) mobileDisplayName.textContent = niceName;
+      if (mobileAvatar) mobileAvatar.textContent = niceName.charAt(0);
+    }
+  </script>
+</body>
+</html>
